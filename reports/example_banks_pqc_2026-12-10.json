@@ -1,0 +1,1743 @@
+{
+  "tool": "pqc_tls_check",
+  "version": "1.0.0",
+  "generated": "2026-12-10T16:54:15",
+  "assumptions": {
+    "data_years": 10,
+    "migration_years": 5,
+    "crqc_year": 2035
+  },
+  "results": [
+    {
+      "target": "app.bank-a.example:443",
+      "host": "app.bank-a.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": false,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=app.bank-a.example",
+          "issuer": "C=US, O=Amazon, CN=Amazon RSA 2048 M01",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Mar 23 23:59:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 M01",
+          "issuer": "C=US, O=Amazon, CN=Amazon Root CA 1",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Aug 23 22:21:28 2030 GMT"
+        },
+        {
+          "depth": 2,
+          "subject": "C=US, O=Amazon, CN=Amazon Root CA 1",
+          "issuer": "C=US, ST=Arizona, L=Scottsdale, O=Starfield Technologies, Inc., CN=Starfield Services Root Certificate Authority - G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Dec 31 01:00:00 2037 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "MEDIUM",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "app.bank-e.example:443",
+      "host": "app.bank-e.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": false,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=app.bank-e.example",
+          "issuer": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Feb 14 23:59:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Sep 23 23:59:59 2030 GMT"
+        },
+        {
+          "depth": 2,
+          "subject": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2",
+          "issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root CA",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Nov  9 23:59:59 2031 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "MEDIUM",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "app.bank-h.example:443",
+      "host": "app.bank-h.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "kex_group": "X25519",
+      "kex_is_pq": false,
+      "pq_supported": false,
+      "pq_group_accepted": "",
+      "rsa_kex_supported": false,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=app.bank-h.example",
+          "issuer": "C=US, O=Amazon, CN=Amazon RSA 2048 M01",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Apr 27 23:59:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 M01",
+          "issuer": "C=US, O=Amazon, CN=Amazon Root CA 1",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Aug 23 22:21:28 2030 GMT"
+        },
+        {
+          "depth": 2,
+          "subject": "C=US, O=Amazon, CN=Amazon Root CA 1",
+          "issuer": "C=US, ST=Arizona, L=Scottsdale, O=Starfield Technologies, Inc., CN=Starfield Services Root Certificate Authority - G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Dec 31 01:00:00 2037 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "YES - migrate now: enable hybrid ML-KEM key exchange; then plan certificate migration.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "HIGH",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "area": "Key exchange",
+          "title": "No post-quantum key exchange",
+          "detail": "Negotiated X25519 (TLSv1.3). Recorded traffic can be decrypted later by a quantum computer (harvest-now, decrypt-later).",
+          "recommendation": "Enable TLS 1.3 with X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, recent NGINX/Apache/Envoy, Cloudflare/AWS/Akamai edges)."
+        },
+        {
+          "severity": "HIGH",
+          "area": "Strategy",
+          "title": "Mosca's inequality fails",
+          "detail": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035: data sent today may still be sensitive when it becomes decryptable.",
+          "recommendation": "Start PQC migration now, key exchange first."
+        },
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        }
+      ]
+    },
+    {
+      "target": "online.bank-b.example:443",
+      "host": "online.bank-b.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": true,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=online.bank-b.example",
+          "issuer": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Feb 18 23:59:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Mar 29 23:59:59 2031 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "CRITICAL",
+      "findings": [
+        {
+          "severity": "CRITICAL",
+          "area": "Key exchange",
+          "title": "RSA key transport (no forward secrecy)",
+          "detail": "Server accepts TLS 1.2 kRSA ciphers. Anyone who later obtains or breaks the RSA private key decrypts ALL recorded sessions.",
+          "recommendation": "Disable static-RSA ciphers; ECDHE/ML-KEM only."
+        },
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "online.bank-d.example:443",
+      "host": "online.bank-d.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.2",
+      "cipher": "ECDHE-RSA-AES128-GCM-SHA256",
+      "kex_group": "ECDH prime256v1",
+      "kex_is_pq": false,
+      "pq_supported": false,
+      "pq_group_accepted": "",
+      "rsa_kex_supported": false,
+      "verify": "",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=online.bank-d.example",
+          "issuer": "C=US, O=DigiCert Inc, CN=DigiCert EV RSA CA G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Jun 23 23:59:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=US, O=DigiCert Inc, CN=DigiCert EV RSA CA G2",
+          "issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Jul  2 12:42:50 2030 GMT"
+        },
+        {
+          "depth": 2,
+          "subject": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2",
+          "issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Jan 15 12:00:00 2038 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "YES - migrate now: enable hybrid ML-KEM key exchange; then plan certificate migration.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "HIGH",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "area": "Key exchange",
+          "title": "No post-quantum key exchange",
+          "detail": "Negotiated ECDH prime256v1 (TLSv1.2). Recorded traffic can be decrypted later by a quantum computer (harvest-now, decrypt-later).",
+          "recommendation": "Enable TLS 1.3 with X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, recent NGINX/Apache/Envoy, Cloudflare/AWS/Akamai edges)."
+        },
+        {
+          "severity": "HIGH",
+          "area": "Strategy",
+          "title": "Mosca's inequality fails",
+          "detail": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035: data sent today may still be sensitive when it becomes decryptable.",
+          "recommendation": "Start PQC migration now, key exchange first."
+        },
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "MEDIUM",
+          "area": "Protocol",
+          "title": "TLS 1.3 not negotiated",
+          "detail": "PQ hybrid key exchange is only standardised for TLS 1.3.",
+          "recommendation": "Enable TLS 1.3."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        }
+      ]
+    },
+    {
+      "target": "online.bank-j.example:443",
+      "host": "online.bank-j.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": false,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=online.bank-j.example",
+          "issuer": "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA OV R36",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Apr  7 23:59:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA OV R36",
+          "issuer": "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication Root R46",
+          "key_type": "RSA",
+          "key_bits": 3072,
+          "sig_alg": "sha384WithRSAEncryption",
+          "not_after": "Mar 21 23:59:59 2036 GMT"
+        },
+        {
+          "depth": 2,
+          "subject": "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication Root R46",
+          "issuer": "C=US, ST=New Jersey, L=Jersey City, O=The USERTRUST Network, CN=USERTrust RSA Certification Authority",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "sig_alg": "sha384WithRSAEncryption",
+          "not_after": "Jan 18 23:59:59 2038 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "MEDIUM",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "online.bank-m.example:443",
+      "host": "online.bank-m.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": false,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=online.bank-m.example",
+          "issuer": "C=IE, O=DigiCert Ireland Limited, CN=DigiCert G2 TLS EU RSA4096 SHA384 2022 CA1",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Feb 24 23:59:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=IE, O=DigiCert Ireland Limited, CN=DigiCert G2 TLS EU RSA4096 SHA384 2022 CA1",
+          "issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "sig_alg": "sha384WithRSAEncryption",
+          "not_after": "Sep 18 23:59:59 2032 GMT"
+        },
+        {
+          "depth": 2,
+          "subject": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2",
+          "issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Jan 15 12:00:00 2038 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "MEDIUM",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "online.bank-o.example:443",
+      "host": "online.bank-o.example",
+      "port": 443,
+      "reachable": false,
+      "error": "timeout",
+      "protocol": "",
+      "cipher": "",
+      "kex_group": "",
+      "kex_is_pq": false,
+      "pq_supported": null,
+      "pq_group_accepted": "",
+      "rsa_kex_supported": null,
+      "verify": "",
+      "interception_suspected": false,
+      "chain": [],
+      "rsa_cert": null,
+      "classical_verdict": "n/a (no handshake)",
+      "quantum_verdict": "n/a (no handshake)",
+      "migrate_verdict": "n/a (no handshake)",
+      "mosca": "",
+      "overall": "INFO",
+      "findings": [
+        {
+          "severity": "INFO",
+          "area": "Connectivity",
+          "title": "Handshake failed",
+          "detail": "timeout",
+          "recommendation": "Check host, port, firewall or proxy."
+        }
+      ]
+    },
+    {
+      "target": "www.bank-a.example:443",
+      "host": "www.bank-a.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": false,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=www.bank-a.example",
+          "issuer": "C=US, O=Let's Encrypt, CN=YE2",
+          "key_type": "EC (prime256v1)",
+          "key_bits": 256,
+          "sig_alg": "ecdsa-with-SHA384",
+          "not_after": "Feb 25 09:08:55 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=US, O=Let's Encrypt, CN=YE2",
+          "issuer": "C=US, O=ISRG, CN=Root YE",
+          "key_type": "EC (secp384r1)",
+          "key_bits": 384,
+          "sig_alg": "ecdsa-with-SHA384",
+          "not_after": "Sep  2 23:59:59 2028 GMT"
+        },
+        {
+          "depth": 2,
+          "subject": "C=US, O=ISRG, CN=Root YE",
+          "issuer": "C=US, O=Internet Security Research Group, CN=ISRG Root X2",
+          "key_type": "EC (secp384r1)",
+          "key_bits": 384,
+          "sig_alg": "ecdsa-with-SHA384",
+          "not_after": "Sep  2 23:59:59 2032 GMT"
+        },
+        {
+          "depth": 3,
+          "subject": "C=US, O=Internet Security Research Group, CN=ISRG Root X2",
+          "issuer": "C=US, O=Internet Security Research Group, CN=ISRG Root X1",
+          "key_type": "EC (secp384r1)",
+          "key_bits": 384,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Sep  2 23:59:59 2032 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "EC (prime256v1): classically strong (~128-bit security).",
+      "quantum_verdict": "EC (prime256v1) is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "MEDIUM",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "EC (prime256v1) 256 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "www.bank-b.example:443",
+      "host": "www.bank-b.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": true,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=www.bank-b.example",
+          "issuer": "C=US, O=Let's Encrypt, CN=YR1",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Feb  7 06:31:00 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=US, O=Let's Encrypt, CN=YR1",
+          "issuer": "C=US, O=ISRG, CN=Root YR",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Sep  2 23:59:59 2028 GMT"
+        },
+        {
+          "depth": 2,
+          "subject": "C=US, O=ISRG, CN=Root YR",
+          "issuer": "C=US, O=Internet Security Research Group, CN=ISRG Root X1",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Sep  2 23:59:59 2032 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "CRITICAL",
+      "findings": [
+        {
+          "severity": "CRITICAL",
+          "area": "Key exchange",
+          "title": "RSA key transport (no forward secrecy)",
+          "detail": "Server accepts TLS 1.2 kRSA ciphers. Anyone who later obtains or breaks the RSA private key decrypts ALL recorded sessions.",
+          "recommendation": "Disable static-RSA ciphers; ECDHE/ML-KEM only."
+        },
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "www.bank-c.example:443",
+      "host": "www.bank-c.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": false,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=www.bank-c.example",
+          "issuer": "C=US, O=Let's Encrypt, CN=YE2",
+          "key_type": "EC (prime256v1)",
+          "key_bits": 256,
+          "sig_alg": "ecdsa-with-SHA384",
+          "not_after": "Feb 28 14:18:48 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=US, O=Let's Encrypt, CN=YE2",
+          "issuer": "C=US, O=ISRG, CN=Root YE",
+          "key_type": "EC (secp384r1)",
+          "key_bits": 384,
+          "sig_alg": "ecdsa-with-SHA384",
+          "not_after": "Sep  2 23:59:59 2028 GMT"
+        },
+        {
+          "depth": 2,
+          "subject": "C=US, O=ISRG, CN=Root YE",
+          "issuer": "C=US, O=Internet Security Research Group, CN=ISRG Root X2",
+          "key_type": "EC (secp384r1)",
+          "key_bits": 384,
+          "sig_alg": "ecdsa-with-SHA384",
+          "not_after": "Sep  2 23:59:59 2032 GMT"
+        },
+        {
+          "depth": 3,
+          "subject": "C=US, O=Internet Security Research Group, CN=ISRG Root X2",
+          "issuer": "C=US, O=Internet Security Research Group, CN=ISRG Root X1",
+          "key_type": "EC (secp384r1)",
+          "key_bits": 384,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Sep  2 23:59:59 2032 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "EC (prime256v1): classically strong (~128-bit security).",
+      "quantum_verdict": "EC (prime256v1) is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "MEDIUM",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "EC (prime256v1) 256 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "www.bank-d.example:443",
+      "host": "www.bank-d.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": false,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=www.bank-d.example",
+          "issuer": "C=US, O=DigiCert Inc, CN=DigiCert EV RSA CA G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Apr 29 23:59:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=US, O=DigiCert Inc, CN=DigiCert EV RSA CA G2",
+          "issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Jul  2 12:42:50 2030 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "MEDIUM",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "www.bank-e.example:443",
+      "host": "www.bank-e.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": false,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=www.bank-e.example",
+          "issuer": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Feb 14 23:59:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Sep 23 23:59:59 2030 GMT"
+        },
+        {
+          "depth": 2,
+          "subject": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2",
+          "issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root CA",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Nov  9 23:59:59 2031 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "MEDIUM",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "www.bank-f.example:443",
+      "host": "www.bank-f.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": true,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=www.bank-f.example",
+          "issuer": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Mar 13 23:59:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Mar 29 23:59:59 2031 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "CRITICAL",
+      "findings": [
+        {
+          "severity": "CRITICAL",
+          "area": "Key exchange",
+          "title": "RSA key transport (no forward secrecy)",
+          "detail": "Server accepts TLS 1.2 kRSA ciphers. Anyone who later obtains or breaks the RSA private key decrypts ALL recorded sessions.",
+          "recommendation": "Disable static-RSA ciphers; ECDHE/ML-KEM only."
+        },
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "www.bank-g.example:443",
+      "host": "www.bank-g.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": false,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=www.bank-g.example",
+          "issuer": "C=US, O=DigiCert Inc, CN=DigiCert EV RSA CA G2",
+          "key_type": "EC (prime256v1)",
+          "key_bits": 256,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Feb 10 23:59:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=US, O=DigiCert Inc, CN=DigiCert EV RSA CA G2",
+          "issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Jul  2 12:42:50 2030 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "EC (prime256v1): classically strong (~128-bit security).",
+      "quantum_verdict": "EC (prime256v1) is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "MEDIUM",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "EC (prime256v1) 256 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "www.bank-h.example:443",
+      "host": "www.bank-h.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": false,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=www.bank-h.example",
+          "issuer": "C=US, O=Amazon, CN=Amazon RSA 2048 M04",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Feb 25 23:59:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 M04",
+          "issuer": "C=US, O=Amazon, CN=Amazon Root CA 1",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Aug 23 22:26:35 2030 GMT"
+        },
+        {
+          "depth": 2,
+          "subject": "C=US, O=Amazon, CN=Amazon Root CA 1",
+          "issuer": "C=US, ST=Arizona, L=Scottsdale, O=Starfield Technologies, Inc., CN=Starfield Services Root Certificate Authority - G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Dec 31 01:00:00 2037 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "MEDIUM",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "www.bank-i.example:443",
+      "host": "www.bank-i.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "kex_group": "X25519",
+      "kex_is_pq": false,
+      "pq_supported": false,
+      "pq_group_accepted": "",
+      "rsa_kex_supported": false,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=www.bank-i.example",
+          "issuer": "C=US, O=Let's Encrypt, CN=YR1",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Feb  3 05:32:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=US, O=Let's Encrypt, CN=YR1",
+          "issuer": "C=US, O=ISRG, CN=Root YR",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Sep  2 23:59:59 2028 GMT"
+        },
+        {
+          "depth": 2,
+          "subject": "C=US, O=ISRG, CN=Root YR",
+          "issuer": "C=US, O=Internet Security Research Group, CN=ISRG Root X1",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Sep  2 23:59:59 2032 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "YES - migrate now: enable hybrid ML-KEM key exchange; then plan certificate migration.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "HIGH",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "area": "Key exchange",
+          "title": "No post-quantum key exchange",
+          "detail": "Negotiated X25519 (TLSv1.3). Recorded traffic can be decrypted later by a quantum computer (harvest-now, decrypt-later).",
+          "recommendation": "Enable TLS 1.3 with X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, recent NGINX/Apache/Envoy, Cloudflare/AWS/Akamai edges)."
+        },
+        {
+          "severity": "HIGH",
+          "area": "Strategy",
+          "title": "Mosca's inequality fails",
+          "detail": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035: data sent today may still be sensitive when it becomes decryptable.",
+          "recommendation": "Start PQC migration now, key exchange first."
+        },
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        }
+      ]
+    },
+    {
+      "target": "www.bank-j.example:443",
+      "host": "www.bank-j.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": false,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=www.bank-j.example",
+          "issuer": "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA OV R36",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Apr  7 23:59:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA OV R36",
+          "issuer": "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication Root R46",
+          "key_type": "RSA",
+          "key_bits": 3072,
+          "sig_alg": "sha384WithRSAEncryption",
+          "not_after": "Mar 21 23:59:59 2036 GMT"
+        },
+        {
+          "depth": 2,
+          "subject": "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication Root R46",
+          "issuer": "C=US, ST=New Jersey, L=Jersey City, O=The USERTRUST Network, CN=USERTrust RSA Certification Authority",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "sig_alg": "sha384WithRSAEncryption",
+          "not_after": "Jan 18 23:59:59 2038 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "MEDIUM",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "www.bank-k.example:443",
+      "host": "www.bank-k.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": true,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=www.bank-k.example",
+          "issuer": "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA OV R36",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Apr 15 23:59:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA OV R36",
+          "issuer": "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication Root R46",
+          "key_type": "RSA",
+          "key_bits": 3072,
+          "sig_alg": "sha384WithRSAEncryption",
+          "not_after": "Mar 21 23:59:59 2036 GMT"
+        },
+        {
+          "depth": 2,
+          "subject": "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication Root R46",
+          "issuer": "C=US, ST=New Jersey, L=Jersey City, O=The USERTRUST Network, CN=USERTrust RSA Certification Authority",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "sig_alg": "sha384WithRSAEncryption",
+          "not_after": "Jan 18 23:59:59 2038 GMT"
+        },
+        {
+          "depth": 3,
+          "subject": "C=US, ST=New Jersey, L=Jersey City, O=The USERTRUST Network, CN=USERTrust RSA Certification Authority",
+          "issuer": "C=US, ST=New Jersey, L=Jersey City, O=The USERTRUST Network, CN=USERTrust RSA Certification Authority",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "sig_alg": "sha384WithRSAEncryption",
+          "not_after": "Jan 18 23:59:59 2038 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "CRITICAL",
+      "findings": [
+        {
+          "severity": "CRITICAL",
+          "area": "Key exchange",
+          "title": "RSA key transport (no forward secrecy)",
+          "detail": "Server accepts TLS 1.2 kRSA ciphers. Anyone who later obtains or breaks the RSA private key decrypts ALL recorded sessions.",
+          "recommendation": "Disable static-RSA ciphers; ECDHE/ML-KEM only."
+        },
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "www.bank-l.example:443",
+      "host": "www.bank-l.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": false,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=www.bank-l.example",
+          "issuer": "C=US, O=Let's Encrypt, CN=YR2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Jan 24 14:01:37 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=US, O=Let's Encrypt, CN=YR2",
+          "issuer": "C=US, O=ISRG, CN=Root YR",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Sep  2 23:59:59 2028 GMT"
+        },
+        {
+          "depth": 2,
+          "subject": "C=US, O=ISRG, CN=Root YR",
+          "issuer": "C=US, O=Internet Security Research Group, CN=ISRG Root X1",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Sep  2 23:59:59 2032 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "MEDIUM",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "www.bank-m.example:443",
+      "host": "www.bank-m.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": false,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=www.bank-m.example",
+          "issuer": "C=IE, O=DigiCert Ireland Limited, CN=DigiCert G2 TLS EU RSA4096 SHA384 2022 CA1",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "May 28 23:59:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=IE, O=DigiCert Ireland Limited, CN=DigiCert G2 TLS EU RSA4096 SHA384 2022 CA1",
+          "issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "sig_alg": "sha384WithRSAEncryption",
+          "not_after": "Sep 18 23:59:59 2032 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "MEDIUM",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "www.bank-n.example:443",
+      "host": "www.bank-n.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": true,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=www.bank-n.example",
+          "issuer": "C=US, O=DigiCert Inc, CN=DigiCert EV RSA CA G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Apr 24 23:59:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=US, O=DigiCert Inc, CN=DigiCert EV RSA CA G2",
+          "issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Jul  2 12:42:50 2030 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "CRITICAL",
+      "findings": [
+        {
+          "severity": "CRITICAL",
+          "area": "Key exchange",
+          "title": "RSA key transport (no forward secrecy)",
+          "detail": "Server accepts TLS 1.2 kRSA ciphers. Anyone who later obtains or breaks the RSA private key decrypts ALL recorded sessions.",
+          "recommendation": "Disable static-RSA ciphers; ECDHE/ML-KEM only."
+        },
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "www.bank-o.example:443",
+      "host": "www.bank-o.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": false,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=www.bank-o.example",
+          "issuer": "C=US, O=DigiCert Inc, CN=DigiCert EV RSA CA G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Apr 23 23:59:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=US, O=DigiCert Inc, CN=DigiCert EV RSA CA G2",
+          "issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Jul  2 12:42:50 2030 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "MEDIUM",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    },
+    {
+      "target": "www.bank-p.example:443",
+      "host": "www.bank-p.example",
+      "port": 443,
+      "reachable": true,
+      "error": "",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "kex_group": "X25519MLKEM768",
+      "kex_is_pq": true,
+      "pq_supported": true,
+      "pq_group_accepted": "X25519MLKEM768",
+      "rsa_kex_supported": false,
+      "verify": "ok",
+      "interception_suspected": false,
+      "chain": [
+        {
+          "depth": 0,
+          "subject": "CN=www.bank-p.example",
+          "issuer": "C=US, O=DigiCert Inc, CN=DigiCert EV RSA CA G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Apr 23 23:59:59 2027 GMT"
+        },
+        {
+          "depth": 1,
+          "subject": "C=US, O=DigiCert Inc, CN=DigiCert EV RSA CA G2",
+          "issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "sig_alg": "sha256WithRSAEncryption",
+          "not_after": "Jul  2 12:42:50 2030 GMT"
+        }
+      ],
+      "rsa_cert": null,
+      "classical_verdict": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+      "quantum_verdict": "RSA is breakable by a cryptographically relevant quantum computer (Shor). None exists today.",
+      "migrate_verdict": "Key exchange already PQ-safe. Plan certificate migration (ML-DSA) before 2035.",
+      "mosca": "2026 + 10y data life + 5y migration = 2041 > assumed CRQC 2035",
+      "overall": "MEDIUM",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "area": "Certificate",
+          "title": "Quantum-vulnerable signature algorithm",
+          "detail": "RSA 2048 bit; NIST plans to disallow quantum-vulnerable signatures by 2035. Authentication is only at risk once a CRQC exists (no retroactive risk).",
+          "recommendation": "Inventory certificates; track CA/browser ML-DSA support; keep certificate lifetimes short so the switch is a routine renewal."
+        },
+        {
+          "severity": "LOW",
+          "area": "Certificate",
+          "title": "Certificate key strength (classical)",
+          "detail": "RSA-2048: NOT breakable with any known classical method (~112-bit security; largest public factoring is 829 bits). NIST deprecates 112-bit keys after 2030.",
+          "recommendation": "Use RSA-3072+ or ECDSA P-256/P-384 now; plan ML-DSA or hybrid certificates once CAs/browsers support them."
+        },
+        {
+          "severity": "INFO",
+          "area": "Key exchange",
+          "title": "Hybrid post-quantum key exchange in use",
+          "detail": "Negotiated X25519MLKEM768.",
+          "recommendation": "None; keep it enabled and the TLS library current."
+        }
+      ]
+    }
+  ]
+}

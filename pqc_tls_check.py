@@ -241,7 +241,7 @@ def s_client(openssl: str, host: str, port: int, extra: List[str],
 _CIPHER_RE = re.compile(r"^New, (\S+), Cipher is (\S+)", re.M)
 _GROUP_RE = re.compile(r"^Negotiated TLS1\.3 group: (\S+)", re.M)
 _TEMPKEY_RE = re.compile(r"^(?:Peer|Server) Temp Key: ([^,\n]+)(?:, ([A-Za-z][\w-]*))?", re.M)
-_VERIFY_RE = re.compile(r"^Verify return code: (\d+) \(([^)]*)\)", re.M)
+_VERIFY_RE = re.compile(r"^[ \t]*Verify return code: (\d+) \(([^)]*)\)", re.M)
 _CHAIN_S_RE = re.compile(r"^\s*(\d+) s:(.*)$")
 _CHAIN_I_RE = re.compile(r"^\s+i:(.*)$")
 _CHAIN_A_RE = re.compile(r"^\s+a:PKEY: ([^,;]+)(?:, (?:\((\S+)\)|(\d+) \(bit\)))?; sigalg: (\S+)")

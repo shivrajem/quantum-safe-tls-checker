@@ -125,6 +125,12 @@ class TestParseHandshake(unittest.TestCase):
         d = m.parse_handshake("Peer Temp Key: ECDH, prime256v1, 256 bits\n")
         self.assertEqual(d["group"], "ECDH prime256v1")
 
+    def test_tls12_indented_verify(self):
+        # TLS 1.2 output prints the verify result indented inside the SSL-Session block
+        out = ("New, TLSv1.2, Cipher is ECDHE-RSA-AES256-GCM-SHA384\nSSL-Session:\n"
+               "    Protocol  : TLSv1.2\n    Verify return code: 10 (certificate has expired)\n")
+        self.assertEqual(m.parse_handshake(out)["verify"], "10 (certificate has expired)")
+
     def test_failed(self):
         self.assertFalse(m.handshake_ok(FAILED_OUT))
         d = m.parse_handshake(FAILED_OUT)

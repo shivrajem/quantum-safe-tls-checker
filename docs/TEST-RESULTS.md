@@ -47,6 +47,7 @@ test_failed (test_pqc_tls_check.TestParseHandshake.test_failed) ... ok
 test_garbage (test_pqc_tls_check.TestParseHandshake.test_garbage) ... ok
 test_hybrid (test_pqc_tls_check.TestParseHandshake.test_hybrid) ... ok
 test_tls12_ecdh_curve (test_pqc_tls_check.TestParseHandshake.test_tls12_ecdh_curve) ... ok
+test_tls12_indented_verify (test_pqc_tls_check.TestParseHandshake.test_tls12_indented_verify) ... ok
 test_invalid (test_pqc_tls_check.TestParseTarget.test_invalid) ... ok
 test_valid (test_pqc_tls_check.TestParseTarget.test_valid) ... ok
 test_large_output (test_pqc_tls_check.TestStressParsing.test_large_output) ... ok
@@ -54,7 +55,7 @@ test_pathological_regex (test_pqc_tls_check.TestStressParsing.test_pathological_
 test_target_file (test_pqc_tls_check.TestStressParsing.test_target_file) ... ok
 
 ----------------------------------------------------------------------
-Ran 38 tests in 4.548s
+Ran 39 tests in 4.639s
 
 OK
 ```

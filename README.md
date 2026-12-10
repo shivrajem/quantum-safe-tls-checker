@@ -147,7 +147,7 @@ On a corporate network with SSL inspection, the scanner may be talking to the pr
 python3 -m unittest discover -s tests -v
 ```
 
-The 38 tests cover (full output in [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md)):
+The 39 tests cover (full output in [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md)):
 
 - **Unit:** target parsing, handshake parsing, key classification, assessment and Mosca logic, output sanitising.
 - **Integration:** real handshakes against local `openssl s_server` instances, including hybrid-PQ, classical with static RSA, PQ supported but not preferred, an ML-DSA certificate, dual ECDSA+RSA certificates, a proxy-style issuer, a closed port, and a non-TLS port.
